@@ -1,38 +1,138 @@
-.App {
-  text-align: center;
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background-color: #0f0f0f; 
+  color: #fff;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.navbar-custom {
+  background-color: #1a1d20 !important;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.6);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.custom-nav-links .nav-link {
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: 0.3s;
+  margin: 0 10px;
+  position: relative;
+}
+
+.custom-nav-links .nav-link:hover { color: #ffc107 !important; }
+
+.custom-nav-links .nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0; height: 2px;
+  bottom: 5px; left: 0;
+  background-color: #ffc107;
+  transition: width 0.3s;
+}
+
+.custom-nav-links .nav-link:hover::after { width: 100%; }
+
+.admin-link {
+  background-color: #ffc107 !important;
+  color: #1a1d20 !important;
+  border: 2px solid #ffc107 !important;
+  border-radius: 8px;
+  padding: 6px 15px !important;
+  font-weight: bold !important;
+  transition: 0.3s !important;
+}
+
+.admin-link:hover {
+  box-shadow: 0 0 20px rgba(255, 193, 7, 0.6);
+  transform: scale(1.05);
+}
+
+.row, .catalog-section, .books-grid {
+  border: 2px solid #ffc107 !important;
+  border-radius: 15px;
+  padding: 25px 15px;
+  margin-top: 20px !important;
+  margin-bottom: 40px !important;
+  background-color: rgba(255, 255, 255, 0.03);
+  transition: box-shadow 0.4s ease;
+}
+
+.row:hover, .book-card:hover, .card:hover, .admin-panel-section:hover, .table-container:hover {
+  box-shadow: 0 0 25px rgba(255, 193, 7, 0.4) !important;
+}
+
+.book-card, .card {
+  background-color: #ffffff !important;
+  color: #1a1d20 !important;
+  border: 2px solid #ffc107 !important;
+  border-radius: 12px !important;
+  transition: 0.3s !important;
+}
+
+.form-control, .table-container {
+  background-color: #fff !important;
+  border: 2px solid #ffc107 !important;
+  color: #000 !important;
+}
+
+.btn-yellow, .btn-exit {
+  background-color: #ffc107 !important;
+  border: 2px solid #ffc107 !important;
+  color: #1a1d20 !important;
+  font-weight: bold !important;
+}
+
+.btn-yellow:hover, .btn-exit:hover {
+  background-color: transparent !important;
+  color: #ffc107 !important;
+}
+
+.cart-badge { background-color: #ffc107; color: #000; font-weight: bold; }
+
+/* --- НОВІ ДОПОВНЕННЯ (Фікс багів та стилізація модалок) --- */
+
+/* Фікс: Навбар завжди зверху (z-index) */
+.navbar-custom {
+  z-index: 9999 !important; /* Щоб вікно підсумку не налазіло */
+  position: sticky !important;
+  top: 0;
+}
+
+/* Стилізація вікна "Підсумок" (як на твоєму фото) */
+.modal-content, .summary-window, .order-summary {
+  background-color: #ffffff !important;
+  color: #1a1d20 !important;
+  border: 3px solid #ffc107 !important; /* Потужна жовта рамка */
+  border-radius: 20px !important;
+  box-shadow: 0 10px 40px rgba(255, 193, 7, 0.2) !important;
+  z-index: 1000; /* Нижче за навбар */
+}
+
+/* Виправлення відступу модального вікна від верху, щоб не перекривало лого */
+.modal-dialog {
+  margin-top: 100px !important;
+}
+
+/* Жовта рамка для випадаючих списків (вибір картки/оплати) */
+.form-select, select {
+  border: 2px solid #ffc107 !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+  transition: 0.3s;
+}
+
+.form-select:focus {
+  box-shadow: 0 0 15px rgba(255, 193, 7, 0.5) !important;
+  outline: none;
+}
+
+/* Адаптивність: на мобільних пристроях зменшуємо відступи */
+@media (max-width: 768px) {
+  .row, .catalog-section {
+    padding: 15px 5px;
+    margin-bottom: 20px !important;
   }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+  
+  .modal-content {
+    margin: 10px;
+    width: auto;
   }
 }

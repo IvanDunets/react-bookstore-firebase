@@ -1,0 +1,102 @@
+/* --- Responsive.css --- */
+
+/* Планшети та малі ноутбуки (менше 992px) */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+      background-color: #1a1d20;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #ffc107;
+      margin-top: 15px;
+      z-index: 10000; /* Щоб випадаюче меню було над усім контентом */
+    }
+  
+    .custom-nav-links .nav-link {
+      padding: 10px 0 !important;
+      border-bottom: 1px solid rgba(255, 193, 7, 0.1);
+      margin: 0 !important;
+    }
+  
+    .admin-link-nav {
+      margin-left: 0 !important;
+      margin-top: 15px;
+      display: inline-block;
+    }
+  
+    .auth-nav {
+      margin-top: 20px;
+      flex-direction: row;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    /* Додаємо відступ для основного контенту, щоб не заходив під фіксований навбар */
+    main {
+      padding-top: 10px !important;
+    }
+}
+  
+/* Смартфони (менше 576px) */
+@media (max-width: 575.98px) {
+    .brand-logo { 
+      font-size: 1.2rem !important; 
+    }
+    
+    .catalog-section, .category-row {
+      padding: 15px 10px !important;
+      border-radius: 10px;
+      margin-bottom: 20px !important;
+    }
+  
+    h1 { 
+      font-size: 1.6rem !important; 
+      text-align: center;
+    }
+    
+    .category-title {
+      font-size: 1rem !important;
+    }
+  
+    /* Кнопки на весь екран для зручності натискання пальцем */
+    .btn-yellow, .btn-exit, .admin-link {
+      width: 100%;
+      margin-top: 10px;
+      display: block;
+      text-align: center;
+    }
+  
+    .user-section {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ФІКС ДЛЯ ВІКНА "ПІДСУМОК" ТА МОДАЛОК НА МОБІЛЦІ */
+    .modal-dialog {
+      margin: 10px !important; /* Мінімальні відступи від країв екрана */
+      margin-top: 80px !important; /* Відступ від навбару */
+    }
+
+    .modal-content {
+      padding: 10px !important;
+    }
+
+    /* Щоб довгі ціни та назви не вилазили за межі вікна підсумку */
+    .summary-details, .price-info {
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    /* Таблиці в адмінці на мобільних стають прокручуваними */
+    .table-container {
+      overflow-x: auto;
+      display: block;
+      white-space: nowrap;
+    }
+}
+  
+/* Спеціальне правило для дуже великих екранів */
+@media (min-width: 1400px) {
+    .container-md, .container {
+      max-width: 1320px;
+    }
+}
